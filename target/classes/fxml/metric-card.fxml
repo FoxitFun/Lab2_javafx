@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<fx:root type="javafx.scene.layout.VBox" xmlns="http://javafx.com/javafx/27"
+         xmlns:fx="http://javafx.com/fxml/1"
+         styleClass="metric-card" spacing="4">
+    <padding>
+        <Insets top="10" right="14" bottom="10" left="14"/>
+    </padding>
+    <Label fx:id="titleLabel" styleClass="metric-title"/>
+    <Label fx:id="valueLabel" text="—" styleClass="metric-value"/>
+    <Label fx:id="subtitleLabel" text="Brak danych" styleClass="metric-subtitle"/>
+</fx:root>

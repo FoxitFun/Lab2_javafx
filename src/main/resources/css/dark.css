@@ -1,0 +1,12 @@
+/* Paleta motywu ciemnego (akcent #5EEAD4). */
+.root {
+    -fx-base: #283241;
+    -fx-background: #1b2430;
+    -fx-control-inner-background: #242f3e;
+    -fx-text-background-color: #edf2f8;
+    -fx-accent: #5EEAD4;
+    -fx-focus-color: #5EEAD4;
+    app-muted: #a9b6c7;
+    app-border: #3c4a5d;
+    app-error: #ffb4ab;
+}

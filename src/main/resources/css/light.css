@@ -1,0 +1,12 @@
+/* Paleta motywu jasnego (akcent #0F766E). */
+.root {
+    -fx-base: #edf1f6;
+    -fx-background: #f7f9fc;
+    -fx-control-inner-background: #ffffff;
+    -fx-text-background-color: #1f2937;
+    -fx-accent: #0F766E;
+    -fx-focus-color: #0F766E;
+    app-muted: #5b6878;
+    app-border: #d6dee9;
+    app-error: #b42318;
+}

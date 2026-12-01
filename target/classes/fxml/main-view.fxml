@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import pl.uczelnia.ekopanel.fx.MetricCard?>
+
+<BorderPane fx:id="root" xmlns="http://javafx.com/javafx/27"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pl.uczelnia.ekopanel.fx.MainController"
+            styleClass="app-root">
+    <top>
+        <VBox>
+            <MenuBar fx:id="menuBar">
+                <menus>
+                    <Menu text="_Plik" mnemonicParsing="true">
+                        <items>
+                            <MenuItem text="Importuj pakiet GUS CSV…" accelerator="Shortcut+O" onAction="#onImport"/>
+                            <MenuItem text="Nowa obserwacja" accelerator="Shortcut+N" onAction="#onNew"/>
+                            <MenuItem text="Zapisz" accelerator="Shortcut+S" onAction="#onSave"/>
+                            <SeparatorMenuItem/>
+                            <MenuItem text="Zakończ" accelerator="Shortcut+Q" onAction="#onExit"/>
+                        </items>
+                    </Menu>
+                    <Menu text="_Widok" mnemonicParsing="true">
+                        <items>
+                            <MenuItem text="Zakładka Dane" accelerator="Shortcut+DIGIT1" onAction="#onShowDataTab"/>
+                            <MenuItem text="Zakładka Wykres" accelerator="Shortcut+DIGIT2" onAction="#onShowChartTab"/>
+                            <MenuItem text="Zakładka Kalkulator" accelerator="Shortcut+DIGIT3" onAction="#onShowCalculatorTab"/>
+                            <SeparatorMenuItem/>
+                            <MenuItem text="Szczegóły wybranego regionu…" accelerator="Shortcut+I" onAction="#onShowRegionDetails"/>
+                        </items>
+                    </Menu>
+                    <Menu text="_Motyw" mnemonicParsing="true">
+                        <fx:define>
+                            <ToggleGroup fx:id="themeGroup"/>
+                        </fx:define>
+                        <items>
+                            <RadioMenuItem fx:id="systemThemeItem" text="Systemowy" toggleGroup="$themeGroup" selected="true" onAction="#onThemeChange"/>
+                            <RadioMenuItem fx:id="lightThemeItem" text="Jasny" toggleGroup="$themeGroup" onAction="#onThemeChange"/>
+                            <RadioMenuItem fx:id="darkThemeItem" text="Ciemny" toggleGroup="$themeGroup" onAction="#onThemeChange"/>
+                        </items>
+                    </Menu>
+                    <Menu text="P_omoc" mnemonicParsing="true">
+                        <items>
+                            <MenuItem text="O programie EkoPanel" onAction="#onAbout"/>
+                        </items>
+                    </Menu>
+                </menus>
+            </MenuBar>
+            <VBox spacing="8">
+                <padding><Insets top="8" right="16" bottom="8" left="16"/></padding>
+                <Label text="EkoPanel — GUS BDL (Rynek pracy, wynagrodzenia i inwestycje)"
+                       styleClass="page-title"/>
+                <TilePane fx:id="kpiPane" hgap="10" vgap="10" prefColumns="4" tileAlignment="TOP_LEFT">
+                    <MetricCard fx:id="countCard" title="Liczba obserwacji"/>
+                    <MetricCard fx:id="meanCard" title="Średnia (x̄)"/>
+                    <MetricCard fx:id="medianCard" title="Mediana (Me)"/>
+                    <MetricCard fx:id="sdCard" title="Odchylenie (s / d)"/>
+                </TilePane>
+            </VBox>
+        </VBox>
+    </top>
+    <center>
+        <StackPane>
+            <TabPane fx:id="tabs" tabClosingPolicy="UNAVAILABLE">
+                <tabs>
+                    <Tab text="Dane">
+                        <content>
+                            <SplitPane fx:id="dataSplit" dividerPositions="0.32">
+                                <items>
+                                    <ScrollPane fitToWidth="true">
+                                        <content>
+                                            <VBox spacing="10">
+                                                <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+                                                <GridPane hgap="8" vgap="8">
+                                                    <columnConstraints>
+                                                        <ColumnConstraints hgrow="NEVER" minWidth="110"/>
+                                                        <ColumnConstraints hgrow="ALWAYS"/>
+                                                    </columnConstraints>
+
+                                                    <TextField fx:id="yearField" text="2025" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                                    <Label text="_Rok" mnemonicParsing="true" labelFor="$yearField" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+
+                                                    <ComboBox fx:id="regionCombo" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                                    <Label text="_Województwo" mnemonicParsing="true" labelFor="$regionCombo" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+                                                    <ComboBox fx:id="indicatorCombo" maxWidth="Infinity" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                                    <Label text="W_skaźnik GUS" mnemonicParsing="true" labelFor="$indicatorCombo" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+
+                                                    <TextField fx:id="valueField" text="5,80" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                                    <Label text="W_artość" mnemonicParsing="true" labelFor="$valueField" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+
+                                                    <CheckBox fx:id="includedBox" text="Uwzględnij w analizie" selected="true" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                                </GridPane>
+                                                <FlowPane hgap="8" vgap="8">
+                                                    <Button text="Nowa" onAction="#onNew"/>
+                                                    <Button text="Zapisz" defaultButton="true" onAction="#onSave"/>
+                                                    <Button fx:id="deleteButton" text="Usuń" onAction="#onDelete"/>
+                                                    <Button text="Szczegóły regionu…" onAction="#onShowRegionDetails"/>
+                                                </FlowPane>
+                                            </VBox>
+                                        </content>
+                                    </ScrollPane>
+                                    <VBox spacing="8">
+                                        <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+                                        <HBox spacing="8" alignment="CENTER_LEFT">
+                                            <ComboBox fx:id="filterIndicatorCombo" promptText="Wskaźnik GUS"/>
+                                            <TextField fx:id="filterField" promptText="Szukaj województwa lub kodu" HBox.hgrow="ALWAYS"/>
+                                            <Button fx:id="importButton" text="Import CSV" onAction="#onImport"/>
+                                        </HBox>
+                                        <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                                            <columns>
+                                                <TableColumn fx:id="yearCol" text="Rok" prefWidth="70"/>
+                                                <TableColumn fx:id="regionCodeCol" text="Kod reg." prefWidth="80"/>
+                                                <TableColumn fx:id="regionNameCol" text="Województwo" prefWidth="140"/>
+                                                <TableColumn fx:id="indicatorCol" text="Wskaźnik" prefWidth="130"/>
+                                                <TableColumn fx:id="valueCol" text="Wartość" prefWidth="110"/>
+                                                <TableColumn fx:id="unitCol" text="Jedn." prefWidth="65"/>
+                                                <TableColumn fx:id="includedCol" text="Analiza" prefWidth="75"/>
+                                            </columns>
+                                            <contextMenu>
+                                                <ContextMenu>
+                                                    <items>
+                                                        <MenuItem text="Edytuj w formularzu" onAction="#onEditSelected"/>
+                                                        <MenuItem text="Szczegóły regionu…" onAction="#onShowRegionDetails"/>
+                                                        <MenuItem text="Pokaż na wykresie" onAction="#onShowOnChart"/>
+                                                        <MenuItem text="Usuń" onAction="#onDelete"/>
+                                                    </items>
+                                                </ContextMenu>
+                                            </contextMenu>
+                                        </TableView>
+                                    </VBox>
+                                </items>
+                            </SplitPane>
+                        </content>
+                    </Tab>
+                    <Tab text="Wykres">
+                        <content>
+                            <VBox fx:id="chartBox" spacing="10">
+                                <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+                                <HBox spacing="8" alignment="CENTER_LEFT">
+                                    <Label text="Wskaźnik GUS na wykresie:"/>
+                                    <ComboBox fx:id="chartIndicatorCombo"/>
+                                </HBox>
+                                <LineChart fx:id="rateChart" animated="false" VBox.vgrow="ALWAYS">
+                                    <xAxis>
+                                        <NumberAxis fx:id="yearAxis" label="Rok" autoRanging="false" lowerBound="2020" upperBound="2025" tickUnit="1"/>
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis fx:id="valueAxis" label="Wartość [%]"/>
+                                    </yAxis>
+                                </LineChart>
+                            </VBox>
+                        </content>
+                    </Tab>
+                    <Tab text="Kalkulator">
+                        <content>
+                            <VBox fx:id="calculatorBox" spacing="10">
+                                <padding><Insets top="10" right="16" bottom="10" left="16"/></padding>
+                                <GridPane hgap="8" vgap="8">
+                                    <columnConstraints>
+                                        <ColumnConstraints hgrow="NEVER" minWidth="170"/>
+                                        <ColumnConstraints hgrow="ALWAYS" maxWidth="240"/>
+                                    </columnConstraints>
+                                    <TextField fx:id="startRateField" text="4520,00" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                                    <Label text="Wartość początkowa (x₀):" labelFor="$startRateField" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+
+                                    <TextField fx:id="endRateField" text="6980,00" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                    <Label text="Wartość końcowa (x₁):" labelFor="$endRateField" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+
+                                    <Button text="Oblicz dynamikę" onAction="#onCalculate" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                </GridPane>
+                                <Label fx:id="calcResultLabel" text="Wprowadź wartości i kliknij Oblicz dynamikę." wrapText="true"/>
+                            </VBox>
+                        </content>
+                    </Tab>
+                </tabs>
+            </TabPane>
+            <VBox fx:id="loadingOverlay" alignment="CENTER" spacing="8" visible="false" managed="false">
+                <ProgressIndicator/>
+                <Label text="Przetwarzanie danych GUS…"/>
+            </VBox>
+        </StackPane>
+    </center>
+    <bottom>
+        <Label fx:id="statusLabel" text="Gotowe." maxWidth="Infinity" styleClass="status-bar"/>
+    </bottom>
+</BorderPane>

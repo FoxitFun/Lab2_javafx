@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import pl.uczelnia.ekopanel.fx.MetricCard?>
+
+<VBox xmlns="http://javafx.com/javafx/27" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pl.uczelnia.ekopanel.fx.RegionDetailsController"
+      spacing="12" styleClass="app-root">
+    <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+
+    <Label fx:id="headerLabel" text="Szczegóły regionu" styleClass="page-title"/>
+
+    <TilePane hgap="10" vgap="10" prefColumns="3" tileAlignment="TOP_LEFT">
+        <MetricCard fx:id="unempCard" title="Bezrobocie (2024)"/>
+        <MetricCard fx:id="wageCard" title="Wynagrodzenie (2024)"/>
+        <MetricCard fx:id="invCard" title="Inwestycje (2024)"/>
+    </TilePane>
+
+    <TableView fx:id="summaryTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="codeCol" text="Kod" prefWidth="120"/>
+            <TableColumn fx:id="nameCol" text="Wskaźnik GUS" prefWidth="210"/>
+            <TableColumn fx:id="unitCol" text="Jedn." prefWidth="60"/>
+            <TableColumn fx:id="countCol" text="Lata" prefWidth="60"/>
+            <TableColumn fx:id="meanCol" text="Średnia" prefWidth="95"/>
+            <TableColumn fx:id="minCol" text="Min" prefWidth="95"/>
+            <TableColumn fx:id="maxCol" text="Max" prefWidth="95"/>
+        </columns>
+    </TableView>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button fx:id="closeButton" text="Zamknij" cancelButton="true" onAction="#onClose"/>
+    </HBox>
+</VBox>
